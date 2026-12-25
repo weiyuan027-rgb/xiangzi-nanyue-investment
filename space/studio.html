@@ -16,7 +16,14 @@ box(0,-.15,(A-D)/2,W,.24,A+D,gray);box(0,-.03,-D/2,W,.06,D,stone)
 for(let i=0;i<29;i++)box(-7+i*.5,-.03,A/2,.493,.06,A,stone)
 // Full-height service enclosure and open lounge corner
 box(2.99,1.82,-D+.08,8.52,3.64,.16)
-box(7.17,1.82,-D/2,.16,3.64,D)
+// Clear full-height glazing on the service end
+const clearPane=new T.MeshPhysicalMaterial({color:0xb7d4df,roughness:.09,transparent:true,opacity:.15,side:T.DoubleSide,depthWrite:false})
+for(let i=0;i<4;i++){
+ const pane=mesh(new T.PlaneGeometry(D/4-.012,3.44),7.19,1.77,-(i+.5)*D/4,clearPane)
+ pane.rotation.y=pi/2;pane.castShadow=pane.receiveShadow=false
+}
+for(let i=0;i<=4;i++)box(7.19,1.77,-i*D/4,.052,3.5,i===0||i===4?.045:.018,gray)
+for(let y of [.032,3.51])box(7.19,y,-D/2,.076,.064,D,gray)
 for(let y of [.215,3.09]){
  let h=y<1?.43:1.10,p=y<1?S:front
  box(-4.21,y,-D+.08,6.08,h,.16,white,p)
@@ -24,7 +31,6 @@ for(let y of [.215,3.09]){
 }
 box(-7.14,1.31,-D+.11,.22,2.62,.22,stone,front)
 box(-1.26,1.31,-D+.11,.18,2.62,.22,stone,front)
-for(let x of [-7.17,7.17])box(x,1.82,-D/2,.16,3.64,D)
 for(let x of [-7.1,-2.4,2.4,7.1])box(x,1.8,-.15,.26,3.6,.32,stone,front)
 box(0,3.61,-D/2,W,.14,D,stone,roof)
 for(let i=0;i<4;i++)box(0,2.78+i*.22,0,W,.207,.28,white,roof)
